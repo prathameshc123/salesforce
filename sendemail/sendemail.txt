@@ -1,0 +1,26 @@
+<apex:page controller="SendEmailController">
+    <apex:form id="emailForm">
+        <apex:pageMessages id="msgs" /> 
+        
+        <apex:pageBlock title="Send Email Notification">
+            <apex:pageBlockSection columns="1">
+                
+                <apex:inputText label="To Address" value="{!recipientEmail}" style="width:300px" />
+                
+                <apex:inputText label="Subject" value="{!subject}" style="width:300px" />
+                
+                <apex:inputTextarea label="Message Body" value="{!messageBody}" rows="8" style="width:300px" />
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Select Attachment (Optional)" />
+                    <apex:inputFile value="{!fileBody}" filename="{!fileName}" />
+                </apex:pageBlockSectionItem>
+                
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton value="Send Email" action="{!sendEmail}" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

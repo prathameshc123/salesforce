@@ -1,0 +1,110 @@
+<apex:page controller="StudentControllerLA" lightningStylesheets="true">
+
+    <apex:form>
+
+        <apex:pageMessages id="msg"/>
+
+        <!-- ADD STUDENT -->
+
+        <apex:pageBlock title="Add Student">
+
+            <apex:pageBlockButtons location="bottom">
+
+                <apex:commandButton
+                    value="Add Student"
+                    action="{!addStudent}"
+                    rerender="studentTable,msg"
+                    styleClass="slds-button slds-button_brand"/>
+
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection columns="2">
+
+                <apex:inputText
+                    value="{!studentObj.Name}"
+                    label="Student Name"/>
+
+                <apex:inputText
+                    value="{!studentObj.Roll_No__c}"
+                    label="Roll Number"/>
+
+                <apex:inputText
+                    value="{!studentObj.Marks__c}"
+                    label="Marks"/>
+
+                <apex:inputText
+                    value="{!studentObj.Email__c}"
+                    label="Email"/>
+
+            </apex:pageBlockSection>
+
+        </apex:pageBlock>
+
+        <!-- STUDENT LIST -->
+
+        <apex:pageBlock title="Student List" id="studentTable">
+
+            <apex:pageBlockTable value="{!studentList}" var="s">
+
+                <apex:column value="{!s.Name}"
+                    headerValue="Student Name"/>
+
+                <apex:column value="{!s.Roll_No__c}"
+                    headerValue="Roll Number"/>
+
+                <apex:column headerValue="Marks">
+
+                    <apex:inputText value="{!s.Marks__c}"/>
+
+                </apex:column>
+
+                <apex:column value="{!s.Email__c}"
+                    headerValue="Email"/>
+
+                <!-- UPDATE -->
+
+                <apex:column headerValue="Update">
+
+                    <apex:commandButton
+                        value="Update"
+                        action="{!updateStudent}"
+                        rerender="studentTable,msg"
+                        styleClass="slds-button slds-button_success">
+
+                        <apex:param
+                            name="studentId"
+                            value="{!s.Id}"/>
+
+                    </apex:commandButton>
+
+                </apex:column>
+
+                <!-- DELETE -->
+
+                <apex:column headerValue="Delete">
+
+                    <apex:commandButton
+                        value="Delete"
+                        action="{!deleteStudent}"
+                        rerender="studentTable,msg"
+                        styleClass="slds-button slds-button_destructive">
+
+                        <apex:param
+                            name="studentId"
+                            value="{!s.Id}"/>
+
+                    </apex:commandButton>
+
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+            <apex:outputText
+                value="{!message}"
+                style="display:block; margin-top:10px;"/>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>

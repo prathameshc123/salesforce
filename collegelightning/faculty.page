@@ -1,0 +1,137 @@
+<apex:page controller="FacultyController" lightningStylesheets="true">
+
+    <apex:form >
+
+        <apex:pageMessages id="msg"/>
+
+        <!-- ADD FACULTY -->
+
+        <apex:pageBlock title="Add Faculty">
+
+            <apex:pageBlockButtons location="bottom">
+
+                <apex:commandButton value="Add Faculty"
+                    action="{!addFaculty}"
+                    rerender="facultyTable,msg"
+                    styleClass="slds-button slds-button_brand"/>
+
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection columns="2">
+
+                <apex:inputText value="{!facultyObj.Name}"
+                    label="Faculty Name"/>
+
+                <apex:inputText value="{!facultyObj.Faculty_ID__c}"
+                    label="Faculty ID"/>
+
+                <apex:inputText value="{!facultyObj.Salary__c}"
+                    label="Salary"/>
+
+                <apex:inputText value="{!facultyObj.Email__c}"
+                    label="Email"/>
+
+                <apex:selectList value="{!facultyObj.Department__c}"
+                    size="1">
+
+                    <apex:selectOption itemValue=""
+                        itemLabel="--Select Department--"/>
+
+                    <apex:selectOption itemValue="Computer"
+                        itemLabel="Computer"/>
+
+                    <apex:selectOption itemValue="Mechanical"
+                        itemLabel="Mechanical"/>
+
+                    <apex:selectOption itemValue="Civil"
+                        itemLabel="Civil"/>
+
+                    <apex:selectOption itemValue="ENTC"
+                        itemLabel="ENTC"/>
+
+                    <apex:selectOption itemValue="Electrical"
+                        itemLabel="Electrical"/>
+
+                    <apex:selectOption itemValue="IT"
+                        itemLabel="IT"/>
+
+                    <apex:selectOption itemValue="AI-DS"
+                        itemLabel="AI-DS"/>
+
+                </apex:selectList>
+
+                <apex:inputField value="{!facultyObj.Joining_Date__c}"/>
+
+            </apex:pageBlockSection>
+
+        </apex:pageBlock>
+
+        <!-- FACULTY LIST -->
+
+        <apex:pageBlock title="Faculty List" id="facultyTable">
+
+            <apex:pageBlockTable value="{!facultyList}" var="f">
+
+                <apex:column value="{!f.Name}"
+                    headerValue="Faculty Name"/>
+
+                <apex:column value="{!f.Faculty_ID__c}"
+                    headerValue="Faculty ID"/>
+
+                <apex:column headerValue="Salary">
+
+                    <apex:inputText value="{!f.Salary__c}"/>
+
+                </apex:column>
+
+                <apex:column value="{!f.Email__c}"
+                    headerValue="Email"/>
+
+                <apex:column value="{!f.Department__c}"
+                    headerValue="Department"/>
+
+                <apex:column value="{!f.Joining_Date__c}"
+                    headerValue="Joining Date"/>
+
+                <!-- UPDATE -->
+
+                <apex:column headerValue="Update">
+
+                    <apex:commandButton value="Update"
+                        action="{!updateFaculty}"
+                        rerender="facultyTable,msg"
+                        styleClass="slds-button slds-button_success">
+
+                        <apex:param name="facultyId"
+                            value="{!f.Id}"/>
+
+                    </apex:commandButton>
+
+                </apex:column>
+
+                <!-- DELETE -->
+
+                <apex:column headerValue="Delete">
+
+                    <apex:commandButton value="Delete"
+                        action="{!deleteFaculty}"
+                        rerender="facultyTable,msg"
+                        styleClass="slds-button slds-button_destructive">
+
+                        <apex:param name="facultyId"
+                            value="{!f.Id}"/>
+
+                    </apex:commandButton>
+
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+            <apex:outputText value="{!message}"
+                style="display:block; margin-top:10px;"/>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>

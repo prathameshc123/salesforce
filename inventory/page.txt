@@ -1,0 +1,97 @@
+<apex:page controller="ProductInventoryController">
+    <apex:form id="inventoryForm">
+        <apex:pageMessages id="msgs"/>
+
+        <!-- ACTION FUNCTIONS -->
+        <apex:actionFunction
+            name="editProductJS"
+            action="{!editProduct}"
+            reRender="inventoryForm"
+            immediate="true">
+            <apex:param name="prodId" value="" assignTo="{!selectedProductId}"/>
+        </apex:actionFunction>
+
+        <apex:actionFunction
+            name="deleteProductJS"
+            action="{!deleteProduct}"
+            reRender="inventoryForm"
+            immediate="true">
+            <apex:param name="prodId" value="" assignTo="{!selectedProductId}"/>
+        </apex:actionFunction>
+
+        <!-- FORM -->
+        <apex:pageBlock title="Product Inventory Management">
+            <apex:pageBlockSection
+                title="{!IF(isEdit,'Edit Product','Add Product')}"
+                columns="2">
+                <apex:inputField
+                    value="{!newProd.Name}"
+                    required="true"/>
+                <apex:inputField
+                    value="{!newProd.Serial_No__c}"
+                    required="true"/>
+                <apex:inputField
+                    value="{!newProd.Manufacture_Date__c}"/>
+                <apex:inputField
+                    value="{!newProd.Expiry_Date__c}"/>
+            </apex:pageBlockSection>
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton
+                    value="{!IF(isEdit,'Update Product','Save Product')}"
+                    action="{!saveProduct}"
+                    reRender="inventoryForm"/>
+                <apex:commandButton
+                    value="Cancel"
+                    action="{!cancelEdit}"
+                    rendered="{!isEdit}"
+                    immediate="true"
+                    reRender="inventoryForm"/>
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+
+        <!-- TABLE -->
+        <apex:pageBlock title="Inventory Records">
+            <apex:pageBlockTable
+                value="{!productList}"
+                var="prod">
+                <apex:column
+                    value="{!prod.Name}"
+                    headerValue="Product Name"/>
+                <apex:column
+                    value="{!prod.Serial_No__c}"
+                    headerValue="Serial No"/>
+                <apex:column
+                    value="{!prod.Manufacture_Date__c}"
+                    headerValue="Mfg Date"/>
+                <apex:column
+                    value="{!prod.Expiry_Date__c}"
+                    headerValue="Expiry Date"/>
+
+                <!-- ACTIONS -->
+                <apex:column headerValue="Actions">
+                    <!-- EDIT -->
+                    <apex:commandLink
+                        value="Edit"
+                        onclick="editProductJS('{!prod.Id}'); return false;">
+                    </apex:commandLink>
+                    &nbsp; | &nbsp;
+                    <!-- DELETE -->
+                    <apex:commandLink
+                        value="Delete"
+                        onclick="if(confirm('Are you sure?')){ deleteProductJS('{!prod.Id}'); } return false;">
+                    </apex:commandLink>
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+            <!-- EMPTY MESSAGE -->
+            <apex:outputPanel
+                rendered="{!productList.size == 0}">
+                <p style="text-align:center; padding:10px;">
+                    No products found.
+                </p>
+            </apex:outputPanel>
+        </apex:pageBlock>
+
+    </apex:form>
+</apex:page>
