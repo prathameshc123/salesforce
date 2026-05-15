@@ -66,5 +66,33 @@ public class EmployeeControllerLA {
 
         getEmployees();
     }
+    // Update Employee Salary
+
+public void updateEmployee() {
+
+    try {
+
+        Id empId =
+            ApexPages.currentPage().getParameters().get('empId');
+
+        for(Employee__c e : empList) {
+
+            if(e.Id == empId) {
+
+                update e;
+
+                message = 'Employee updated';
+
+                break;
+            }
+        }
+
+    } catch(Exception ex) {
+
+        message = 'Error updating employee';
+    }
+
+    getEmployees();
+}
 
 }

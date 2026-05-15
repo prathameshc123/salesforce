@@ -1,6 +1,6 @@
 <apex:page controller="EmployeeControllerLA" lightningStylesheets="true">
 
-    <apex:form >
+    <apex:form>
 
         <apex:pageMessages id="msg"/>
 
@@ -10,7 +10,8 @@
 
             <apex:pageBlockButtons location="bottom">
 
-                <apex:commandButton value="Add Employee"
+                <apex:commandButton
+                    value="Add Employee"
                     action="{!addEmployee}"
                     rerender="empTable,msg"
                     styleClass="slds-button slds-button_brand"/>
@@ -19,32 +20,54 @@
 
             <apex:pageBlockSection columns="2">
 
-                <apex:inputText value="{!empObj.Name}"
+                <apex:inputText
+                    value="{!empObj.Name}"
                     label="Employee Name"/>
 
-                <apex:inputText value="{!empObj.Employee_Id__c}"
+                <apex:inputText
+                    value="{!empObj.Employee_Id__c}"
                     label="Employee ID"/>
 
-                <apex:inputText value="{!empObj.Salary__c}"
+                <apex:inputText
+                    value="{!empObj.Salary__c}"
                     label="Salary"/>
 
-                <apex:inputText value="{!empObj.Email__c}"
+                <apex:inputText
+                    value="{!empObj.Email__c}"
                     label="Email"/>
 
-                <apex:selectList value="{!empObj.Department__c}"
+                <apex:selectList
+                    value="{!empObj.Department__c}"
                     size="1">
 
-                    <apex:selectOption itemValue="" itemLabel="--Select Department--"/>
+                    <apex:selectOption
+                        itemValue=""
+                        itemLabel="--Select Department--"/>
 
-                    <apex:selectOption itemValue="HR" itemLabel="HR"/>
-                    <apex:selectOption itemValue="IT" itemLabel="IT"/>
-                    <apex:selectOption itemValue="Finance" itemLabel="Finance"/>
-                    <apex:selectOption itemValue="Marketing" itemLabel="Marketing"/>
-                    <apex:selectOption itemValue="Sales" itemLabel="Sales"/>
+                    <apex:selectOption
+                        itemValue="HR"
+                        itemLabel="HR"/>
+
+                    <apex:selectOption
+                        itemValue="IT"
+                        itemLabel="IT"/>
+
+                    <apex:selectOption
+                        itemValue="Finance"
+                        itemLabel="Finance"/>
+
+                    <apex:selectOption
+                        itemValue="Marketing"
+                        itemLabel="Marketing"/>
+
+                    <apex:selectOption
+                        itemValue="Sales"
+                        itemLabel="Sales"/>
 
                 </apex:selectList>
 
-                <apex:inputField value="{!empObj.Joining_Date__c}"/>
+                <apex:inputField
+                    value="{!empObj.Joining_Date__c}"/>
 
             </apex:pageBlockSection>
 
@@ -56,28 +79,65 @@
 
             <apex:pageBlockTable value="{!empList}" var="e">
 
-                <apex:column value="{!e.Name}" headerValue="Name"/>
+                <apex:column
+                    value="{!e.Name}"
+                    headerValue="Name"/>
 
-                <apex:column value="{!e.Employee_Id__c}" headerValue="Employee ID"/>
+                <apex:column
+                    value="{!e.Employee_Id__c}"
+                    headerValue="Employee ID"/>
 
-                <apex:column value="{!e.Salary__c}" headerValue="Salary"/>
+                <!-- EDITABLE SALARY -->
 
-                <apex:column value="{!e.Email__c}" headerValue="Email"/>
+                <apex:column headerValue="Salary">
 
-                <apex:column value="{!e.Department__c}" headerValue="Department"/>
+                    <apex:inputText
+                        value="{!e.Salary__c}"/>
 
-                <apex:column value="{!e.Joining_Date__c}" headerValue="Joining Date"/>
+                </apex:column>
+
+                <apex:column
+                    value="{!e.Email__c}"
+                    headerValue="Email"/>
+
+                <apex:column
+                    value="{!e.Department__c}"
+                    headerValue="Department"/>
+
+                <apex:column
+                    value="{!e.Joining_Date__c}"
+                    headerValue="Joining Date"/>
+
+                <!-- UPDATE -->
+
+                <apex:column headerValue="Update">
+
+                    <apex:commandButton
+                        value="Update"
+                        action="{!updateEmployee}"
+                        rerender="empTable,msg"
+                        styleClass="slds-button slds-button_success">
+
+                        <apex:param
+                            name="empId"
+                            value="{!e.Id}"/>
+
+                    </apex:commandButton>
+
+                </apex:column>
 
                 <!-- DELETE -->
 
                 <apex:column headerValue="Delete">
 
-                    <apex:commandButton value="Delete"
+                    <apex:commandButton
+                        value="Delete"
                         action="{!deleteEmployee}"
                         rerender="empTable,msg"
                         styleClass="slds-button slds-button_destructive">
 
-                        <apex:param name="empId"
+                        <apex:param
+                            name="empId"
                             value="{!e.Id}"/>
 
                     </apex:commandButton>
@@ -86,7 +146,8 @@
 
             </apex:pageBlockTable>
 
-            <apex:outputText value="{!message}"
+            <apex:outputText
+                value="{!message}"
                 style="display:block; margin-top:10px;"/>
 
         </apex:pageBlock>

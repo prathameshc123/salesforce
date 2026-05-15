@@ -1,31 +1,128 @@
-<apex:page controller="StudentController">
+<apex:page controller="StudentController" lightningStylesheets="true">
+
     <apex:form id="studentForm">
-        <apex:pageMessages id="msgs" />
-        
+
+        <apex:pageMessages id="msgs"/>
+
+        <!-- STUDENT REGISTRATION -->
+
         <apex:pageBlock title="Student Management System">
-            <apex:pageBlockSection title="Registration Form" columns="2">
-                <apex:inputField value="{!newStudent.Name}" required="true"/>
-                <apex:inputField value="{!newStudent.Roll_No__c}" required="true"/>
-                <apex:inputField value="{!newStudent.Class__c}" />
-                <apex:inputField value="{!newStudent.Mobile_No__c}" />
+
+            <apex:pageBlockSection
+                title="Registration Form"
+                columns="2">
+
+                <apex:inputField
+                    value="{!newStudent.Name}"
+                    required="true"/>
+
+                <apex:inputField
+                    value="{!newStudent.Roll_No__c}"
+                    required="true"/>
+
+                <apex:inputField
+                    value="{!newStudent.Class__c}"/>
+
+                <apex:inputField
+                    value="{!newStudent.Mobile_No__c}"/>
+
             </apex:pageBlockSection>
-            
+
             <apex:pageBlockButtons location="bottom">
-                <apex:commandButton value="Register Student" action="{!saveStudentRecord}" reRender="studentForm" />
+
+                <apex:commandButton
+                    value="Register Student"
+                    action="{!saveStudentRecord}"
+                    reRender="studentForm,studentTable,msgs"
+                    styleClass="slds-button slds-button_brand"/>
+
             </apex:pageBlockButtons>
+
         </apex:pageBlock>
 
-        <apex:pageBlock title="Registered Students">
-            <apex:pageBlockTable value="{!studentList}" var="s">
-                <apex:column value="{!s.Name}"/>
-                <apex:column value="{!s.Roll_No__c}"/>
-                <apex:column value="{!s.Class__c}"/>
-                <apex:column value="{!s.Mobile_No__c}"/>
+        <!-- STUDENT LIST -->
+
+        <apex:pageBlock
+            title="Registered Students"
+            id="studentTable">
+
+            <apex:pageBlockTable
+                value="{!studentList}"
+                var="s">
+
+                <apex:column
+                    value="{!s.Name}"
+                    headerValue="Student Name"/>
+
+                <apex:column
+                    value="{!s.Roll_No__c}"
+                    headerValue="Roll No"/>
+
+                <apex:column
+                    value="{!s.Class__c}"
+                    headerValue="Class"/>
+
+                <!-- EDITABLE MOBILE NUMBER -->
+
+                <apex:column headerValue="Mobile Number">
+
+                    <apex:inputText
+                        value="{!s.Mobile_No__c}"/>
+
+                </apex:column>
+
+                <!-- UPDATE -->
+
+                <apex:column headerValue="Update">
+
+                    <apex:commandButton
+                        value="Update"
+                        action="{!updateStudent}"
+                        reRender="studentTable,msgs"
+                        immediate="true"
+                        styleClass="slds-button slds-button_success">
+
+                        <apex:param
+                            name="studentId"
+                            value="{!s.Id}"/>
+
+                    </apex:commandButton>
+
+                </apex:column>
+
+                <!-- DELETE -->
+
+                <apex:column headerValue="Delete">
+
+                    <apex:commandButton
+                        value="Delete"
+                        action="{!deleteStudent}"
+                        reRender="studentTable,msgs"
+                        immediate="true"
+                        styleClass="slds-button slds-button_destructive">
+
+                        <apex:param
+                            name="studentId"
+                            value="{!s.Id}"/>
+
+                    </apex:commandButton>
+
+                </apex:column>
+
             </apex:pageBlockTable>
-            
+
             <apex:outputPanel rendered="{!studentList.size == 0}">
-                <div style="text-align:center; padding:20px;">No student records found.</div>
+
+                <div style="text-align:center; padding:20px;">
+
+                    No student records found.
+
+                </div>
+
             </apex:outputPanel>
+
         </apex:pageBlock>
+
     </apex:form>
+
 </apex:page>
